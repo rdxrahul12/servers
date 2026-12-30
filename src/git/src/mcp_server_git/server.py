@@ -619,7 +619,7 @@ def git_create_branch(
     # commit, so check first rather than report a branch that was not created.
     # Compare names: `in repo.heads` also matches IterableList attributes
     # such as "append".
-    if any(head.name == branch_name for head in repo.heads):
+    if any(head.name == short_name for head in repo.heads):
         raise ValueError(
             f"Cannot create branch '{branch_name}': refs/heads/{branch_name} already exists"
         )
